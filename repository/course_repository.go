@@ -87,7 +87,6 @@ func (r *courseRepository) GetAll() ([]*model.Course, error) {
 	query := `
 		SELECT id, title, content, description, price, type_id, type_code, created_by, updated_by, status, created_at, updated_at, deleted_at
 		FROM courses
-		WHERE deleted_at IS NULL
 		ORDER BY created_at DESC
 	`
 	log.Printf("[DEBUG] Repository.GetAll: Executing query")
@@ -165,7 +164,7 @@ func (r *courseRepository) Update(course *model.Course) error {
 
 // Delete 软删除课程
 func (r *courseRepository) Delete(id int64) error {
-	query := `UPDATE courses SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1 AND deleted_at IS NULL`
+	query := `UPDATE courses SET deleted_at = CURRENT_TIMESTAMP WHERE id = $1`
 	result, err := r.db.Exec(query, id)
 	if err != nil {
 		return fmt.Errorf("failed to delete course: %w", err)
