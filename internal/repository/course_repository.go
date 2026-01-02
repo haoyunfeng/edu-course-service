@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"edu-course/model"
+	"github.com/haoyunfeng/edu-course-service/internal/model"
 )
 
 // CourseRepository 课程数据访问接口

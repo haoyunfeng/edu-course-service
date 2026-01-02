@@ -7,10 +7,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	"edu-course/cache"
-	"edu-course/config"
-	"edu-course/handler"
-	"edu-course/repository"
+	"github.com/haoyunfeng/edu-course-service/internal/repository/cache"
+	"github.com/haoyunfeng/edu-course-service/internal/config"
+	grpcHandler "github.com/haoyunfeng/edu-course-service/internal/api/grpc"
+	"github.com/haoyunfeng/edu-course-service/internal/repository"
 
 	consulReg "github.com/go-micro/plugins/v4/registry/consul"
 	grpcServer "github.com/go-micro/plugins/v4/server/grpc"
@@ -44,7 +44,7 @@ func main() {
 	grpcSrv := grpc.NewServer()
 
 	// 注册所有服务（统一管理，支持配置选项）
-	if err := handler.RegisterServicesWithDefaults(grpcSrv); err != nil {
+	if err := grpcHandler.RegisterServicesWithDefaults(grpcSrv); err != nil {
 		log.Fatalf("Failed to register services: %v", err)
 	}
 

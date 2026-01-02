@@ -32,7 +32,7 @@
 
 **项目结构：**
 ```
-edu-course-proto/
+edu-course-api/
 ├── proto/
 │   ├── course.proto
 │   ├── course.pb.go
@@ -46,11 +46,11 @@ edu-course-proto/
 
 ```bash
 # 创建新目录
-mkdir -p edu-course-proto
-cd edu-course-proto
+mkdir -p edu-course-api
+cd edu-course-api
 
 # 初始化 Go 模块
-go mod init github.com/your-org/edu-course-proto
+go mod init github.com/your-org/edu-course-api
 
 # 复制 proto 文件
 cp -r ../edu-course/proto/* proto/
@@ -63,7 +63,7 @@ protoc --go_out=. --go-grpc_out=. course.proto
 ### 3. go.mod 文件
 
 ```go
-module github.com/your-org/edu-course-proto
+module github.com/your-org/edu-course-api
 
 go 1.24.0
 
@@ -82,7 +82,7 @@ require (
 module client-service
 
 require (
-    github.com/your-org/edu-course-proto v1.0.0
+    github.com/your-org/edu-course-api v1.0.0
 )
 ```
 
@@ -93,7 +93,7 @@ package main
 
 import (
     "context"
-    "edu-course-proto/proto"  // 使用共享的 proto 包
+    "edu-course-api/proto"  // 使用共享的 proto 包
     
     "google.golang.org/grpc"
 )
@@ -114,7 +114,7 @@ git tag v1.0.0
 git push origin v1.0.0
 
 # 调用方使用指定版本
-go get github.com/your-org/edu-course-proto@v1.0.0
+go get github.com/your-org/edu-course-api@v1.0.0
 ```
 
 ---
@@ -125,7 +125,7 @@ go get github.com/your-org/edu-course-proto@v1.0.0
 
 ```bash
 # 在调用方项目中
-git submodule add https://github.com/your-org/edu-course-proto.git proto-deps/edu-course-proto
+git submodule add https://github.com/your-org/edu-course-api.git proto-deps/edu-course-api
 
 # 初始化 submodule
 git submodule update --init --recursive
@@ -139,26 +139,26 @@ git submodule update --init --recursive
 module client-service
 
 require (
-    edu-course/proto-deps/edu-course-proto/proto v0.0.0
+    edu-course/proto-deps/edu-course-api/proto v0.0.0
 )
 
-replace edu-course/proto-deps/edu-course-proto/proto => ./proto-deps/edu-course-proto/proto
+replace edu-course/proto-deps/edu-course-api/proto => ./proto-deps/edu-course-api/proto
 ```
 
 **或者使用相对路径：**
 
 ```go
-import "proto-deps/edu-course-proto/proto"
+import "proto-deps/edu-course-api/proto"
 ```
 
 ### 3. 更新 submodule
 
 ```bash
 # 更新到最新版本
-git submodule update --remote proto-deps/edu-course-proto
+git submodule update --remote proto-deps/edu-course-api
 
 # 提交更新
-git add proto-deps/edu-course-proto
+git add proto-deps/edu-course-api
 git commit -m "Update proto submodule"
 ```
 
@@ -193,12 +193,12 @@ export GOSUMDB=sum.golang.org
 module client-service
 
 require (
-    github.com/your-org/edu-course-proto v1.0.0
+    github.com/your-org/edu-course-api v1.0.0
 )
 ```
 
 ```go
-import "github.com/your-org/edu-course-proto/proto"
+import "github.com/your-org/edu-course-api/proto"
 ```
 
 ---
@@ -237,7 +237,7 @@ import "your-project/proto"
 #### 方式 A：独立的 proto 仓库（推荐）
 
 ```
-edu-course-proto/
+edu-course-api/
 ├── proto/
 │   ├── course/
 │   │   ├── course.proto
@@ -282,7 +282,7 @@ syntax = "proto3";
 
 package course.v1;  // 使用版本号
 
-option go_package = "github.com/your-org/edu-course-proto/proto/course/v1";
+option go_package = "github.com/your-org/edu-course-api/proto/course/v1";
 
 service CourseService {
   rpc GetAllCourses(GetAllCoursesRequest) returns (GetAllCoursesResponse);
@@ -340,20 +340,20 @@ jobs:
 #### README.md 模板
 
 ```markdown
-# edu-course-proto
+# edu-course-api
 
 课程服务的 Protocol Buffers 定义。
 
 ## 安装
 
 ```bash
-go get github.com/your-org/edu-course-proto@latest
+go get github.com/your-org/edu-course-api@latest
 ```
 
 ## 使用
 
 ```go
-import "github.com/your-org/edu-course-proto/proto"
+import "github.com/your-org/edu-course-api/proto"
 
 conn, _ := grpc.NewClient("localhost:8081", ...)
 client := proto.NewCourseServiceClient(conn)
@@ -371,7 +371,7 @@ resp, _ := client.GetAllCourses(ctx, &proto.GetAllCoursesRequest{})
 
 1. **修改 proto 文件**
    ```bash
-   # 在 edu-course-proto 项目中
+   # 在 edu-course-api 项目中
    vim proto/course.proto
    ```
 
@@ -397,7 +397,7 @@ resp, _ := client.GetAllCourses(ctx, &proto.GetAllCoursesRequest{})
 
 1. **更新依赖**
    ```bash
-   go get -u github.com/your-org/edu-course-proto@v1.1.0
+   go get -u github.com/your-org/edu-course-api@v1.1.0
    go mod tidy
    ```
 
@@ -420,9 +420,9 @@ resp, _ := client.GetAllCourses(ctx, &proto.GetAllCoursesRequest{})
 
 ```bash
 # 1. 创建新项目
-mkdir edu-course-proto
-cd edu-course-proto
-go mod init github.com/your-org/edu-course-proto
+mkdir edu-course-api
+cd edu-course-api
+go mod init github.com/your-org/edu-course-api
 
 # 2. 创建目录结构
 mkdir -p proto/course
@@ -437,13 +437,13 @@ protoc --go_out=. --go-grpc_out=. \
 
 # 4. 修改 go_package（如果需要）
 # 在 course.proto 中：
-# option go_package = "github.com/your-org/edu-course-proto/proto/course";
+# option go_package = "github.com/your-org/edu-course-api/proto/course";
 
 # 5. 提交到 Git
 git init
 git add .
 git commit -m "Initial commit"
-git remote add origin https://github.com/your-org/edu-course-proto.git
+git remote add origin https://github.com/your-org/edu-course-api.git
 git push -u origin main
 
 # 6. 打标签
@@ -458,7 +458,7 @@ git push origin v1.0.0
 cd client-service
 
 # 添加依赖
-go get github.com/your-org/edu-course-proto@v1.0.0
+go get github.com/your-org/edu-course-api@v1.0.0
 
 # 使用
 ```
@@ -470,7 +470,7 @@ import (
     "context"
     "log"
     
-    "github.com/your-org/edu-course-proto/proto/course"
+    "github.com/your-org/edu-course-api/proto/course"
     "google.golang.org/grpc"
     "google.golang.org/grpc/credentials/insecure"
 )
@@ -507,7 +507,7 @@ func main() {
 确保 `go_package` 选项设置正确：
 
 ```protobuf
-option go_package = "github.com/your-org/edu-course-proto/proto";
+option go_package = "github.com/your-org/edu-course-api/proto";
 ```
 
 ### 3. 依赖管理

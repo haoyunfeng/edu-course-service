@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"edu-course/model"
+	"github.com/haoyunfeng/edu-course-service/internal/model"
 )
 
 // CourseCache 课程缓存辅助结构

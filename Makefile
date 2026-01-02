@@ -11,20 +11,19 @@ install:
 	go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 	go install go-micro.dev/v4/cmd/protoc-gen-micro@latest
 
-# 生成proto代码
+# 生成proto代码（已迁移到 edu-course-api 项目）
+# 如需生成 proto 代码，请到 ../edu-course-api 目录执行: make generate-protoc
 proto:
-	protoc --go_out=. --go_opt=paths=source_relative \
-		--go-grpc_out=. --go-grpc_opt=paths=source_relative \
-		--micro_out=. --micro_opt=paths=source_relative \
-		proto/course.proto
+	@echo "Proto 代码生成已迁移到 edu-course-api 项目"
+	@echo "请执行: cd ../edu-course-api && make generate-protoc"
 
 # 构建
 build:
-	go build -o bin/edu-course main.go
+	go build -o bin/edu-course ./cmd/server
 
 # 运行
 run:
-	go run main.go
+	go run ./cmd/server
 
 # 启动docker服务
 docker-up:

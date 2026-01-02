@@ -1,4 +1,4 @@
-# edu-course 微服务项目
+# edu-course-service 微服务项目
 
 基于 Go-Micro v4、Consul、PostgreSQL 和 Redis 构建的微服务工程示例。
 
@@ -13,11 +13,15 @@
 ## 项目结构
 
 ```
-edu-course/
-├── cache/              # Redis缓存层
-│   ├── redis.go       # Redis连接和基础操作
-│   └── course_cache.go # 课程缓存操作
-├── config/             # 配置管理
+edu-course-service/
+├── cmd/server/         # 应用程序入口
+├── internal/           # 私有应用代码
+│   ├── api/grpc/      # gRPC handlers
+│   ├── service/        # 业务逻辑层
+│   ├── repository/     # 数据访问层
+│   │   └── cache/     # Redis缓存
+│   ├── model/         # 领域模型
+│   └── config/        # 配置管理
 │   └── config.go      # 配置加载
 ├── handler/            # 处理器层（gRPC处理）
 │   └── course_handler.go
@@ -105,13 +109,12 @@ cp config.yml.example config.yml
 
 ### 生成 Protocol Buffer 代码
 
-```bash
-make proto
-# 或
-./scripts/gen-proto.sh
-```
+Proto 代码已迁移到 `edu-course-api` 项目，如需生成请到该项目执行：
 
-这将生成 `proto/course.pb.go` 和 `proto/course_grpc.pb.go` 等文件。
+```bash
+cd ../edu-course-api
+make generate-protoc
+```
 
 ### 安装依赖
 
@@ -137,7 +140,7 @@ docker-compose up -d
 # 运行应用服务
 make run
 # 或
-go run main.go
+go run ./cmd/server
 ```
 
 #### 2. 后续启动
@@ -153,7 +156,7 @@ docker-compose up -d
 # 运行应用服务
 make run
 # 或
-go run main.go
+go run ./cmd/server
 ```
 
 #### 3. 查看服务状态
@@ -206,7 +209,7 @@ go run main.go  # 直接查看终端输出
 ```bash
 make debug
 # 或
-dlv debug main.go
+dlv debug ./cmd/server
 ```
 
 **4. 数据库调试：**
@@ -291,11 +294,11 @@ go run client/client_example.go
 
 ### 添加新的服务方法
 
-1. 在 `proto/course.proto` 中定义新的 RPC 方法
-2. 运行 `make proto` 生成代码
-3. 在 `service/` 中实现业务逻辑
-4. 在 `handler/` 中实现 gRPC 处理器
-5. 在 `repository/` 中实现数据访问（如需要）
+1. 在 `edu-course-api/api/proto/course.proto` 中定义新的 RPC 方法
+2. 在 `edu-course-api` 项目中运行 `make generate-protoc` 生成代码
+3. 在 `internal/service/` 中实现业务逻辑
+4. 在 `internal/api/grpc/` 中实现 gRPC 处理器
+5. 在 `internal/repository/` 中实现数据访问（如需要）
 
 ### 数据库迁移
 

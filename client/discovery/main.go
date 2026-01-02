@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"edu-course/proto"
+	coursepb "github.com/haoyunfeng/edu-course-api/pkg/course"
 
 	grpcClient "github.com/go-micro/plugins/v4/client/grpc"
 	consulReg "github.com/go-micro/plugins/v4/registry/consul"
@@ -42,8 +42,8 @@ func main() {
 	// 测试：获取所有课程
 	fmt.Println("\n=== 使用 go-micro 方式调用 GetAllCourses ===")
 
-	req := &proto.GetAllCoursesRequest{}
-	rsp := &proto.GetAllCoursesResponse{}
+	req := &coursepb.GetAllCoursesRequest{}
+	rsp := &coursepb.GetAllCoursesResponse{}
 
 	// 使用 go-micro 的 Call 方法调用服务
 	// 方法名格式：/package.Service/Method（使用 gRPC 完整方法名）
@@ -71,8 +71,8 @@ func main() {
 		courseID := rsp.Courses[0].Id
 		fmt.Printf("\n=== 使用 go-micro 方式调用 GetCourse (ID: %d) ===\n", courseID)
 
-		getReq := &proto.GetCourseRequest{Id: courseID}
-		getRsp := &proto.GetCourseResponse{}
+		getReq := &coursepb.GetCourseRequest{Id: courseID}
+		getRsp := &coursepb.GetCourseResponse{}
 
 		err := microClient.Call(
 			context.Background(),

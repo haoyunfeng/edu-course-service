@@ -1,4 +1,4 @@
-module edu-course
+module github.com/haoyunfeng/edu-course-service
 
 go 1.24.0
 
@@ -34,6 +34,7 @@ require (
 	github.com/go-micro/plugins/v4/client/grpc v1.2.1 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
 	github.com/google/uuid v1.6.0 // indirect
+	github.com/haoyunfeng/edu-course-api v1.0.1
 	github.com/hashicorp/consul/api v1.9.0 // indirect
 	github.com/hashicorp/go-cleanhttp v0.5.1 // indirect
 	github.com/hashicorp/go-hclog v0.12.0 // indirect
@@ -71,3 +72,5 @@ require (
 	gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7 // indirect
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 )
+
+replace github.com/haoyunfeng/edu-course-api => ../edu-course-api

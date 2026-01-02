@@ -36,9 +36,15 @@ type Config struct {
 var AppConfig *Config
 
 func init() {
-	configFile := "config.yml"
+	configFile := "configs/config.yaml"
 	if configPath := os.Getenv("CONFIG_FILE"); configPath != "" {
 		configFile = configPath
+	}
+	// 如果配置文件不存在，尝试根目录的 config.yml（向后兼容）
+	if _, err := os.Stat(configFile); os.IsNotExist(err) {
+		if _, err := os.Stat("config.yml"); err == nil {
+			configFile = "config.yml"
+		}
 	}
 
 	AppConfig = &Config{}

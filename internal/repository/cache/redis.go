@@ -6,7 +6,7 @@ import (
 	"log"
 	"time"
 
-	"edu-course/config"
+	"github.com/haoyunfeng/edu-course-service/internal/config"
 
 	"github.com/redis/go-redis/v9"
 )

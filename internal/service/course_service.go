@@ -3,9 +3,9 @@ package service
 import (
 	"log"
 
-	"edu-course/cache"
-	"edu-course/model"
-	"edu-course/repository"
+	"github.com/haoyunfeng/edu-course-service/internal/repository/cache"
+	"github.com/haoyunfeng/edu-course-service/internal/model"
+	"github.com/haoyunfeng/edu-course-service/internal/repository"
 )
 
 // CourseService 课程服务接口

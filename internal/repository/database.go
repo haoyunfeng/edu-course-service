@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"edu-course/config"
+	"github.com/haoyunfeng/edu-course-service/internal/config"
 
 	_ "github.com/lib/pq"
 )

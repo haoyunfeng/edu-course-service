@@ -6,7 +6,7 @@ import (
 	"log"
 	"time"
 
-	"edu-course/proto"
+	coursepb "github.com/haoyunfeng/edu-course-api/pkg/course"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -22,13 +22,13 @@ func main() {
 	defer conn.Close()
 
 	// 创建客户端
-	client := proto.NewCourseServiceClient(conn)
+	client := coursepb.NewCourseServiceClient(conn)
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
 	// 示例 1: 创建课程
 	fmt.Println("=== 创建课程 ===")
-	createResp, err := client.CreateCourse(ctx, &proto.CreateCourseRequest{
+	createResp, err := client.CreateCourse(ctx, &coursepb.CreateCourseRequest{
 		Title:       "Go语言微服务实战222",
 		Content:     "本课程将深入讲解如何使用Go语言构建微服务系统...",
 		Description: "从零开始学习Go语言微服务开发",
@@ -50,7 +50,7 @@ func main() {
 
 		// 示例 2: 获取课程
 		fmt.Println("\n=== 获取课程 ===")
-		getResp, err := client.GetCourse(ctx, &proto.GetCourseRequest{
+		getResp, err := client.GetCourse(ctx, &coursepb.GetCourseRequest{
 			Id: courseID,
 		})
 		if err != nil {
@@ -64,7 +64,7 @@ func main() {
 
 		// 示例 3: 更新课程
 		fmt.Println("\n=== 更新课程 ===")
-		updateResp, err := client.UpdateCourse(ctx, &proto.UpdateCourseRequest{
+		updateResp, err := client.UpdateCourse(ctx, &coursepb.UpdateCourseRequest{
 			Id:          courseID,
 			Title:       "Go语言微服务实战（更新版）",
 			Content:     "更新后的课程内容...",
@@ -86,7 +86,7 @@ func main() {
 
 	// 示例 4: 获取所有课程
 	fmt.Println("\n=== 获取所有课程 ===")
-	getAllResp, err := client.GetAllCourses(ctx, &proto.GetAllCoursesRequest{})
+	getAllResp, err := client.GetAllCourses(ctx, &coursepb.GetAllCoursesRequest{})
 	if err != nil {
 		log.Printf("GetAllCourses failed: %v", err)
 	} else if getAllResp.Error != "" {
@@ -102,7 +102,7 @@ func main() {
 	// 示例 5: 删除课程（软删除）
 	fmt.Println("\n=== 删除课程 ===")
 	if createResp.Error == "" && createResp.Course.Id > 0 {
-		deleteResp, err := client.DeleteCourse(ctx, &proto.DeleteCourseRequest{
+		deleteResp, err := client.DeleteCourse(ctx, &coursepb.DeleteCourseRequest{
 			Id: createResp.Course.Id,
 		})
 		if err != nil {

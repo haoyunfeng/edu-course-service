@@ -1,7 +1,7 @@
-package handler
+package grpc
 
 import (
-	"edu-course/proto"
+	coursepb "github.com/haoyunfeng/edu-course-api/pkg/course"
 
 	"google.golang.org/grpc"
 )
@@ -15,7 +15,7 @@ var courseServiceAdapterInstance = &courseServiceAdapter{}
 // Register 实现 ServiceRegistrar 接口
 func (a *courseServiceAdapter) Register(server *grpc.Server) error {
 	courseHandler := NewCourseHandler()
-	proto.RegisterCourseServiceServer(server, courseHandler)
+	coursepb.RegisterCourseServiceServer(server, courseHandler)
 	return nil
 }
 
