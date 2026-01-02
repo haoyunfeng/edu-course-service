@@ -10,7 +10,6 @@ import (
 	"edu-course/cache"
 	"edu-course/config"
 	"edu-course/handler"
-	"edu-course/proto"
 	"edu-course/repository"
 
 	consulReg "github.com/go-micro/plugins/v4/registry/consul"
@@ -18,7 +17,6 @@ import (
 	"go-micro.dev/v4"
 	"go-micro.dev/v4/registry"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/reflection"
 )
 
 func main() {
@@ -42,13 +40,13 @@ func main() {
 		registry.Addrs(cfg.Consul.Address),
 	)
 
-	// 创建gRPC服务器实例并注册handler
+	// 创建gRPC服务器实例
 	grpcSrv := grpc.NewServer()
-	courseHandler := handler.NewCourseHandler()
-	proto.RegisterCourseServiceServer(grpcSrv, courseHandler)
 
-	// 启用gRPC反射服务（用于grpcurl等工具）
-	reflection.Register(grpcSrv)
+	// 注册所有服务（统一管理，支持配置选项）
+	if err := handler.RegisterServicesWithDefaults(grpcSrv); err != nil {
+		log.Fatalf("Failed to register services: %v", err)
+	}
 
 	// 创建微服务
 	srv := micro.NewService(
